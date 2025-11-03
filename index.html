@@ -1,0 +1,1161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Square Ventures - Building Dreams, Crafting Communities</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-blue: #1e3a8a;
+            --light-blue: #3b82f6;
+            --accent-blue: #60a5fa;
+            --golden-yellow: #fbbf24;
+            --dark-gold: #f59e0b;
+            --charcoal: #2d3748;
+            --soft-white: #f8f9fa;
+            --light-gray: #e2e8f0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--charcoal);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Page transitions */
+        .page {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1.5rem 5%;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+            cursor: pointer;
+        }
+
+        .logo span {
+            color: var(--golden-yellow);
+        }
+
+        nav ul {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--charcoal);
+            font-weight: 500;
+            transition: color 0.3s ease;
+            position: relative;
+            cursor: pointer;
+            font-size: 0.95rem;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--golden-yellow);
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover::after,
+        nav a.active::after {
+            width: 100%;
+        }
+
+        nav a:hover,
+        nav a.active {
+            color: var(--primary-blue);
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(30, 58, 138, 0.7), rgba(30, 58, 138, 0.7)),
+                        url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=1600') center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(30, 58, 138, 0.3) 0%, rgba(251, 191, 36, 0.2) 100%);
+            animation: gradientShift 8s ease infinite;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { opacity: 0.7; }
+            50% { opacity: 0.9; }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 900px;
+            padding: 2rem;
+            animation: fadeInUp 1s ease;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 3rem;
+            font-weight: 300;
+            opacity: 0.95;
+            line-height: 1.8;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--golden-yellow), var(--dark-gold));
+            color: var(--primary-blue);
+            border: none;
+            padding: 1.2rem 3rem;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1.1rem;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(251, 191, 36, 0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+            padding: 1.2rem 3rem;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1.1rem;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-secondary:hover {
+            background: white;
+            color: var(--primary-blue);
+            transform: translateY(-3px);
+        }
+
+        /* Content Section */
+        .content-section {
+            padding: 8rem 5% 6rem;
+            min-height: 100vh;
+        }
+
+        .content-section.alt {
+            background: var(--soft-white);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-header h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8rem;
+            color: var(--primary-blue);
+            margin-bottom: 1rem;
+        }
+
+        .section-header p {
+            font-size: 1.2rem;
+            color: var(--charcoal);
+            opacity: 0.8;
+        }
+
+        .section-header .subtitle {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: var(--golden-yellow);
+            margin-bottom: 1.5rem;
+            font-style: italic;
+        }
+
+        /* Projects Grid */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+            gap: 3rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .project-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.4s ease;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.15);
+        }
+
+        .project-image {
+            height: 350px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .project-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .project-card:hover .project-image img {
+            transform: scale(1.1);
+        }
+
+        .project-badge {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            background: var(--golden-yellow);
+            color: var(--primary-blue);
+            padding: 0.6rem 1.5rem;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .project-content {
+            padding: 2.5rem;
+        }
+
+        .project-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .project-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: var(--primary-blue);
+            margin-bottom: 1rem;
+        }
+
+        .project-description {
+            color: var(--charcoal);
+            opacity: 0.8;
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+
+        .project-highlights {
+            list-style: none;
+            margin-bottom: 2rem;
+        }
+
+        .project-highlights li {
+            padding: 0.5rem 0;
+            display: flex;
+            align-items: start;
+            gap: 0.8rem;
+        }
+
+        .project-highlights li::before {
+            content: '✓';
+            color: var(--light-blue);
+            font-weight: bold;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        /* About Section */
+        .about-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .philosophy-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+            margin: 3rem 0;
+        }
+
+        .philosophy-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .philosophy-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+        }
+
+        .philosophy-icon {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .philosophy-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: var(--primary-blue);
+            margin-bottom: 1rem;
+        }
+
+        /* Founder Section */
+        .founder-section {
+            background: linear-gradient(135deg, var(--primary-blue), var(--light-blue));
+            color: white;
+            padding: 5rem;
+            border-radius: 20px;
+            margin: 4rem 0;
+            text-align: center;
+        }
+
+        .founder-section h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            color: var(--golden-yellow);
+        }
+
+        .founder-section p {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* Gallery Grid */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .gallery-item {
+            position: relative;
+            height: 300px;
+            border-radius: 16px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+            padding: 1.5rem;
+            color: white;
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            transform: translateY(0);
+        }
+
+        /* Contact Section */
+        .contact-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+        }
+
+        .contact-info {
+            background: linear-gradient(135deg, var(--primary-blue), var(--light-blue));
+            color: white;
+            padding: 3rem;
+            border-radius: 20px;
+        }
+
+        .contact-info h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            color: var(--golden-yellow);
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: start;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-icon {
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .social-link {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            color: white;
+        }
+
+        .social-link:hover {
+            background: var(--golden-yellow);
+            transform: translateY(-3px);
+            color: var(--primary-blue);
+        }
+
+        .contact-form {
+            background: white;
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .form-group {
+            margin-bottom: 2rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--primary-blue);
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 1rem 1.5rem;
+            border: 2px solid var(--light-gray);
+            border-radius: 12px;
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--light-blue);
+            box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 150px;
+        }
+
+        /* Project Detail Styles */
+        .project-hero {
+            height: 70vh;
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            position: relative;
+        }
+
+        .project-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(rgba(30, 58, 138, 0.7), rgba(30, 58, 138, 0.7));
+        }
+
+        .project-detail-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .feature-box {
+            background: white;
+            padding: 2rem;
+            border-radius: 16px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .feature-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-box h4 {
+            color: var(--primary-blue);
+            margin-bottom: 0.5rem;
+            font-size: 1.2rem;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--primary-blue);
+            color: white;
+            text-align: center;
+            padding: 2.5rem 5%;
+        }
+
+        footer p {
+            opacity: 0.9;
+            font-size: 1rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 968px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            nav ul {
+                gap: 1rem;
+                font-size: 0.85rem;
+            }
+
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .btn-primary, .btn-secondary {
+                width: 100%;
+                max-width: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="nav-container">
+            <div class="logo" onclick="navigateTo('home')">E-Square <span>Ventures</span></div>
+            <nav>
+                <ul>
+                    <li><a onclick="navigateTo('home')" class="nav-link active">Home</a></li>
+                    <li><a onclick="navigateTo('about')" class="nav-link">About</a></li>
+                    <li><a onclick="navigateTo('69acres')" class="nav-link">69 Acres</a></li>
+                    <li><a onclick="navigateTo('goldenvalley')" class="nav-link">Golden Valley</a></li>
+                    <li><a onclick="navigateTo('gallery')" class="nav-link">Gallery</a></li>
+                    <li><a onclick="navigateTo('contact')" class="nav-link">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- HOME PAGE -->
+    <div id="homePage" class="page active">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-content">
+                <h1>Building Dreams. Crafting Communities.</h1>
+                <p>At E-Square Ventures, we believe every plot of land holds the promise of a beautiful tomorrow. With a vision rooted in trust and a passion for quality, we create living spaces where progress meets peace — and investment meets inspiration.</p>
+                <div class="hero-buttons">
+                    <a class="btn-primary" onclick="navigateTo('69acres')">Explore Projects</a>
+                    <a class="btn-secondary" onclick="navigateTo('contact')">Get in Touch</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Signature Projects -->
+        <section class="content-section">
+            <div class="section-header">
+                <h2>Our Signature Projects</h2>
+                <p>Turning Visakhapatnam's landscapes into landmarks</p>
+            </div>
+
+            <div class="projects-grid">
+                <!-- 69 Acres -->
+                <div class="project-card">
+                    <div class="project-image">
+                        <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=800" alt="69 Acres">
+                        <div class="project-badge">Premium</div>
+                    </div>
+                    <div class="project-content">
+                        <div class="project-icon">🌿</div>
+                        <h3 class="project-title">69 Acres</h3>
+                        <p class="project-description">A grand community designed for sustainable, future-ready living. Experience the perfect blend of modern infrastructure and natural beauty.</p>
+                        <a class="btn-primary" onclick="navigateTo('69acres')" style="margin-top: 1rem;">Learn More</a>
+                    </div>
+                </div>
+
+                <!-- Golden Valley -->
+                <div class="project-card">
+                    <div class="project-image">
+                        <img src="https://images.unsplash.com/photo-1628624747186-a941c476b7ef?w=800" alt="Golden Valley">
+                        <div class="project-badge">DTCP Approved</div>
+                    </div>
+                    <div class="project-content">
+                        <div class="project-icon">🏞️</div>
+                        <h3 class="project-title">Golden Valley</h3>
+                        <p class="project-description">A premium plotted development embraced by nature and convenience. Where golden opportunities meet green living.</p>
+                        <a class="btn-primary" onclick="navigateTo('goldenvalley')" style="margin-top: 1rem;">Learn More</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Why Choose Section -->
+        <section class="content-section alt">
+            <div class="about-content">
+                <div class="section-header">
+                    <h2>Why E-Square Ventures?</h2>
+                    <p class="subtitle">Vision. Value. Veracity.</p>
+                </div>
+
+                <div class="philosophy-grid">
+                    <div class="philosophy-card">
+                        <div class="philosophy-icon">🤝</div>
+                        <h3>Transparent Dealings</h3>
+                        <p>Clear titles, honest pricing, and no hidden clauses. Your trust is our foundation.</p>
+                    </div>
+                    <div class="philosophy-card">
+                        <div class="philosophy-icon">⭐</div>
+                        <h3>Quality Development</h3>
+                        <p>From layout planning to landscaping, excellence defines every step of our process.</p>
+                    </div>
+                    <div class="philosophy-card">
+                        <div class="philosophy-icon">❤️</div>
+                        <h3>Customer-Centric</h3>
+                        <p>We build relationships that go beyond transactions. Your satisfaction is our success.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ABOUT PAGE -->
+    <div id="aboutPage" class="page">
+        <section class="content-section">
+            <div class="about-content">
+                <div class="section-header">
+                    <h2>About E-Square Ventures</h2>
+                    <p class="subtitle">Vision. Value. Veracity.</p>
+                </div>
+
+                <div class="founder-section">
+                    <h3>Founded by Mr. Sudheer Babu</h3>
+                    <p>E-Square Ventures stands as a symbol of commitment and innovation in Visakhapatnam's real estate landscape. We don't just develop land — we develop trust, lifestyles, and legacies. With landmark projects like 69 Acres and Golden Valley, we continue shaping communities that bring people closer to nature, comfort, and opportunity.</p>
+                </div>
+
+                <div class="section-header" style="margin-top: 5rem;">
+                    <h2>Our Philosophy</h2>
+                </div>
+
+                <div class="philosophy-grid">
+                    <div class="philosophy-card">
+                        <div class="philosophy-icon">🤝</div>
+                        <h3>Transparent Dealings</h3>
+                        <p>Clear titles, honest pricing, and no hidden clauses. Every transaction is built on complete transparency and trust.</p>
+                    </div>
+                    <div class="philosophy-card">
+                        <div class="philosophy-icon">⭐</div>
+                        <h3>Quality Development</h3>
+                        <p>From layout planning to landscaping, excellence defines every step. We never compromise on quality or standards.</p>
+                    </div>
+                    <div class="philosophy-card">
+                        <div class="philosophy-icon">❤️</div>
+                        <h3>Customer-Centric Approach</h3>
+                        <p>We build relationships that go beyond transactions. Your dreams and satisfaction drive everything we do.</p>
+                    </div>
+                </div>
+
+                <div style="text-align: center; margin-top: 4rem; padding: 3rem; background: var(--soft-white); border-radius: 20px;">
+                    <h3 style="font-family: 'Playfair Display', serif; font-size: 2rem; color: var(--primary-green); margin-bottom: 1rem;">
+                        E-Square Ventures
+                    </h3>
+                    <p style="font-size: 1.3rem; color: var(--gold); font-style: italic;">
+                        Empowering You to Own a Piece of Tomorrow
+                    </p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- 69 ACRES PAGE -->
+    <div id="69acresPage" class="page">
+        <section class="project-hero" style="background-image: url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=1600');">
+            <div class="hero-content">
+                <h1>69 Acres</h1>
+                <p>A lifestyle that expands with your vision</p>
+            </div>
+        </section>
+
+        <section class="content-section">
+            <div class="project-detail-content">
+                <div class="section-header">
+                    <h2>Premium Residential Living</h2>
+                    <p>Located in a prime zone of Visakhapatnam, 69 Acres blends smart planning, modern infrastructure, and abundant green spaces to create a community that feels both luxurious and grounded.</p>
+                </div>
+
+                <div class="features-grid">
+                    <div class="feature-box">
+                        <div class="feature-icon">🏘️</div>
+                        <h4>Vast Premium Plots</h4>
+                        <p>Expansive residential plots designed for your dream home</p>
+                    </div>
+                    <div class="feature-box">
+                        <div class="feature-icon">🔒</div>
+                        <h4>Gated Community</h4>
+                        <p>24/7 security for complete peace of mind</p>
+                    </div>
+                    <div class="feature-box">
+                        <div class="feature-icon">🛣️</div>
+                        <h4>Modern Infrastructure</h4>
+                        <p>Wide blacktop roads with LED streetlights</p>
+                    </div>
+                    <div class="feature-box">
+                        <div class="feature-icon">🌳</div>
+                        <h4>Avenue Plantation</h4>
+                        <p>Green corridors throughout the community</p>
+                    </div>
+                    <div class="feature-box">
+                        <div class="feature-icon">🚀</div>
+                        <h4>Future-Ready</h4>
+                        <p>Excellent infrastructure connectivity potential</p>
+                    </div>
+                    <div class="feature-box">
+                        <div class="feature-icon">💎</div>
+                        <h4>Dual Purpose</h4>
+                        <p>Perfect for both investment and living</p>
+                    </div>
+                </div>
+
+                <div style="text-align: center; margin-top: 4rem; padding: 3rem; background: linear-gradient(135deg, var(--primary-green), var(--light-green)); border-radius: 20px; color: white;">
+                    <h3 style="font-family: 'Playfair Display', serif; font-size: 2rem; margin-bottom: 1rem; color: var(--gold);">
+                        Own Your Space
+                    </h3>
+                    <p style="font-size: 1.2rem; margin-bottom: 2rem;">
+                        In Visakhapatnam's most promising address
+                    </p>
+                    <a class="btn-secondary" onclick="navigateTo('contact')">Schedule a Site Visit</a>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- GOLDEN VALLEY PAGE -->
+    <div id="goldenvalleyPage" class="page">
+        <section class="project-hero" style="background-image: url('https://images.unsplash.com/photo-1628624747186-a941c476b7ef?w=1600');">
+            <div class="hero-content">
+                <h1>Golden Valley</h1>
+                <p>Where golden opportunities meet green living</p>
+            </div>
+        </section>
+
+        <section class="content-section">
+            <div class="project-detail-content">
+                <div class="section-header">
+                    <h2>Thoughtfully Designed Living</h2>
+                    <p>Golden Valley is a thoughtfully designed plotted development offering the perfect balance between city convenience and serene surroundings.</p>
+                </div>
+
+                <div class="features-grid">
+                    <div class="feature-box">
+                        <div class="feature-icon">✅</div>
+                        <h4>DTCP Approved</h4>
+                        <p>Fully approved layout with clear documentation</p>
+                    </div>
+                    <div class="feature-box">
+                        <div class="feature-icon">🏛️</div>
+                        <h4>Elegant Entrance</h4>
+                        <p>Grand entrance arch welcoming you home</p>
+                    </div>
+                    <div class="feature-box">
+                        <div class="feature-icon">💧</div>
+                        <h4>Underground Drainage</h4>
+                        <p>Modern sanitation infrastructure</p>
+                    </div>
+                    <div class="feature-box">
+                        <div class="feature-icon">📍</div>
+                        <h4>Prime Location</h4>
+                        <p>Close to key landmarks and transport hubs</p>
+                    </div>
+                    <div class="feature-box">
+                        <div class="feature-icon">🏡</div>
+                        <h4>Dream Home Ready</h4>
+                        <p>Ideal for building your perfect residence</p>
+                    </div>
+                    <div class="feature-box">
+                        <div class="feature-icon">📈</div>
+                        <h4>Investment Potential</h4>
+                        <p>Perfect for growing your portfolio</p>
+                    </div>
+                </div>
+
+                <div style="text-align: center; margin-top: 4rem; padding: 3rem; background: linear-gradient(135deg, var(--primary-green), var(--light-green)); border-radius: 20px; color: white;">
+                    <h3 style="font-family: 'Playfair Display', serif; font-size: 2rem; margin-bottom: 1rem; color: var(--gold);">
+                        Every Sunrise Feels Like a New Beginning
+                    </h3>
+                    <p style="font-size: 1.2rem; margin-bottom: 2rem;">
+                        Experience the perfect blend of nature and convenience
+                    </p>
+                    <a class="btn-secondary" onclick="navigateTo('contact')">Inquire Now</a>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- GALLERY PAGE -->
+    <div id="galleryPage" class="page">
+        <section class="content-section alt">
+            <div class="section-header" style="margin-top: 3rem;">
+                <h2>Gallery</h2>
+                <p class="subtitle">"Every frame tells our story of commitment, precision, and promise."</p>
+                <p style="margin-top: 1rem;">Step into the world of E-Square Ventures — where land transforms into lifestyle</p>
+            </div>
+
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=600" alt="69 Acres Development">
+                    <div class="gallery-overlay">
+                        <h4 style="font-family: 'Playfair Display', serif; font-size: 1.3rem; margin-bottom: 0.3rem;">69 Acres</h4>
+                        <p style="font-size: 0.9rem; opacity: 0.9;">Wide roads and avenue plantation</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1628624747186-a941c476b7ef?w=600" alt="Golden Valley Entrance">
+                    <div class="gallery-overlay">
+                        <h4 style="font-family: 'Playfair Display', serif; font-size: 1.3rem; margin-bottom: 0.3rem;">Golden Valley</h4>
+                        <p style="font-size: 0.9rem; opacity: 0.9;">Elegant entrance arch</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=600" alt="Infrastructure Development">
+                    <div class="gallery-overlay">
+                        <h4 style="font-family: 'Playfair Display', serif; font-size: 1.3rem; margin-bottom: 0.3rem;">Modern Infrastructure</h4>
+                        <p style="font-size: 0.9rem; opacity: 0.9;">LED streetlights & blacktop roads</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1518780664697-55e3ad937233?w=600" alt="Green Spaces">
+                    <div class="gallery-overlay">
+                        <h4 style="font-family: 'Playfair Display', serif; font-size: 1.3rem; margin-bottom: 0.3rem;">Green Corridors</h4>
+                        <p style="font-size: 0.9rem; opacity: 0.9;">Abundant landscaping</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1582407947304-fd86f028f716?w=600" alt="Site Progress">
+                    <div class="gallery-overlay">
+                        <h4 style="font-family: 'Playfair Display', serif; font-size: 1.3rem; margin-bottom: 0.3rem;">Development Progress</h4>
+                        <p style="font-size: 0.9rem; opacity: 0.9;">On-ground execution</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=600" alt="Community Living">
+                    <div class="gallery-overlay">
+                        <h4 style="font-family: 'Playfair Display', serif; font-size: 1.3rem; margin-bottom: 0.3rem;">Community Spaces</h4>
+                        <p style="font-size: 0.9rem; opacity: 0.9;">Where neighbors become family</p>
+                    </div>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 4rem;">
+                <p style="font-size: 1.2rem; color: var(--charcoal); margin-bottom: 2rem;">
+                    Want to see more? Schedule a site visit to experience our projects firsthand.
+                </p>
+                <a class="btn-primary" onclick="navigateTo('contact')">Book a Site Visit</a>
+            </div>
+        </section>
+    </div>
+
+    <!-- CONTACT PAGE -->
+    <div id="contactPage" class="page">
+        <section class="content-section">
+            <div class="section-header" style="margin-top: 3rem;">
+                <h2>Get in Touch</h2>
+                <p>Let's shape your future together</p>
+            </div>
+
+            <div class="contact-container">
+                <div class="contact-info">
+                    <h3>E-Square Ventures</h3>
+                    <p style="margin-bottom: 2rem; opacity: 0.9;">Whether you're looking for your next investment or your first home, we're here to help you make the right move.</p>
+
+                    <div class="contact-item">
+                        <div class="contact-icon">📍</div>
+                        <div>
+                            <strong>Location</strong><br>
+                            Visakhapatnam, Andhra Pradesh
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon">📧</div>
+                        <div>
+                            <strong>Email</strong><br>
+                            info@esquareventures.com
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon">📞</div>
+                        <div>
+                            <strong>Phone</strong><br>
+                            +91-XXXXXXXXXX
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 3rem;">
+                        <strong style="display: block; margin-bottom: 1rem; font-size: 1.1rem;">Follow Us</strong>
+                        <div class="social-links">
+                            <a href="#" class="social-link">📘</a>
+                            <a href="#" class="social-link">📷</a>
+                            <a href="#" class="social-link">💼</a>
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 3rem; padding-top: 2rem; border-top: 1px solid rgba(255,255,255,0.2);">
+                        <p style="font-style: italic; opacity: 0.9;">
+                            "Your journey to secure and scenic living begins here."
+                        </p>
+                    </div>
+                </div>
+
+                <div class="contact-form">
+                    <h3 style="font-family: 'Playfair Display', serif; font-size: 1.8rem; color: var(--primary-green); margin-bottom: 2rem;">Send Us a Message</h3>
+                    <form onsubmit="handleSubmit(event)">
+                        <div class="form-group">
+                            <label for="name">Full Name *</label>
+                            <input type="text" id="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email Address *</label>
+                            <input type="email" id="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone Number *</label>
+                            <input type="tel" id="phone" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="interest">I'm interested in</label>
+                            <select id="interest" style="width: 100%; padding: 1rem 1.5rem; border: 2px solid var(--light-gray); border-radius: 12px; font-family: 'Inter', sans-serif; font-size: 1rem;">
+                                <option value="69acres">69 Acres</option>
+                                <option value="goldenvalley">Golden Valley</option>
+                                <option value="both">Both Projects</option>
+                                <option value="general">General Inquiry</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Message *</label>
+                            <textarea id="message" required></textarea>
+                        </div>
+                        <button type="submit" class="btn-primary" style="width: 100%;">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2024 E-Square Ventures. All rights reserved. | Building Dreams, Crafting Communities in Visakhapatnam</p>
+        <p style="margin-top: 0.5rem; font-size: 0.9rem;">Empowering You to Own a Piece of Tomorrow</p>
+    </footer>
+
+    <script>
+        // Navigation
+        function navigateTo(page) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById(page + 'Page').classList.add('active');
+            
+            document.querySelectorAll('.nav-link').forEach(link => link.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Form Submission
+        function handleSubmit(e) {
+            e.preventDefault();
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const phone = document.getElementById('phone').value;
+            const interest = document.getElementById('interest').value;
+            
+            alert(`Thank you ${name}! We've received your inquiry about ${interest}. Our team will contact you at ${email} or ${phone} within 24 hours.`);
+            e.target.reset();
+        }
+
+        // Header scroll effect
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 100) {
+                header.style.padding = '1rem 5%';
+            } else {
+                header.style.padding = '1.5rem 5%';
+            }
+        });
+
+        // Gallery hover effects
+        document.addEventListener('DOMContentLoaded', () => {
+            const galleryItems = document.querySelectorAll('.gallery-item');
+            galleryItems.forEach(item => {
+                item.addEventListener('mouseenter', function() {
+                    this.style.zIndex = '10';
+                });
+                item.addEventListener('mouseleave', function() {
+                    this.style.zIndex = '1';
+                });
+            });
+        });
+    </script>
+</body>
+</html>
